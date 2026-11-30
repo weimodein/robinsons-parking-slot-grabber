@@ -15,18 +15,18 @@ SQLite has both tables, the admin is seeded, and every query the later milestone
 
 ## Tasks
 
-- [ ] Run both `CREATE TABLE` statements (below) with `db.exec(...)`
-- [ ] Seed the admin if no `ADMIN` row exists: `admin` / `bcrypt.hashSync('admin123', 10)` / full name "Administrator"
-- [ ] Seed a test staff account if no `STAFF` row exists: `demo` / `demo123` / "Demo Staff" (used by the M5 and M6 checkpoints; deactivate or delete it in M8)
-- [ ] `insertTicket(input, staffId)`: one `db.transaction`. INSERT with `ticket_no` NULL, then `UPDATE tickets SET ticket_no = ? WHERE id = ?` with `'T-' + String(id).padStart(4, '0')`. Return the vehicle record.
-- [ ] `closeTicket(ticketNo, timeOut, staffId)` → `status = 'RELEASED'`, `time_out`, `released_by`
-- [ ] `getActiveTickets()` → every `ACTIVE` row mapped to `{ ticketNo, plateNo, model, type, floor, slot, timeIn }`
-- [ ] `findUserByUsername(username)`, `findUserById(id)`
-- [ ] `listStaff()` → `WHERE role = 'STAFF'`, never select `password_hash`
-- [ ] `createStaff({ username, password, fullName })` → role `STAFF`, hashed password
-- [ ] `updateStaff(id, { fullName?, password?, isActive? })` → `WHERE id = ? AND role = 'STAFF'`
-- [ ] `deleteOrDeactivateStaff(id)` → if the staff member has tickets (`issued_by` or `released_by`), set `is_active = 0` and return `{ deactivated: true }`; else DELETE and return `{ deleted: true }`
-- [ ] Export everything from `module.exports`
+- [x] Run both `CREATE TABLE` statements (below) with `db.exec(...)`
+- [x] Seed the admin if no `ADMIN` row exists: `admin` / `bcrypt.hashSync('admin123', 10)` / full name "Administrator"
+- [x] Seed a test staff account if no `STAFF` row exists: `demo` / `demo123` / "Demo Staff" (used by the M5 and M6 checkpoints; deactivate or delete it in M8)
+- [x] `insertTicket(input, staffId)`: one `db.transaction`. INSERT with `ticket_no` NULL, then `UPDATE tickets SET ticket_no = ? WHERE id = ?` with `'T-' + String(id).padStart(4, '0')`. Return the vehicle record.
+- [x] `closeTicket(ticketNo, timeOut, staffId)` → `status = 'RELEASED'`, `time_out`, `released_by`
+- [x] `getActiveTickets()` → every `ACTIVE` row mapped to `{ ticketNo, plateNo, model, type, floor, slot, timeIn }`
+- [x] `findUserByUsername(username)`, `findUserById(id)`
+- [x] `listStaff()` → `WHERE role = 'STAFF'`, never select `password_hash`
+- [x] `createStaff({ username, password, fullName })` → role `STAFF`, hashed password
+- [x] `updateStaff(id, { fullName?, password?, isActive? })` → `WHERE id = ? AND role = 'STAFF'`
+- [x] `deleteOrDeactivateStaff(id)` → if the staff member has tickets (`issued_by` or `released_by`), set `is_active = 0` and return `{ deactivated: true }`; else DELETE and return `{ deleted: true }`
+- [x] Export everything from `module.exports`
 
 ## Reference
 
@@ -72,6 +72,6 @@ node -e "const {db}=require('./db'); console.log(db.prepare('SELECT username, ro
 
 ## Done when
 
-- [ ] `server/parking.db` exists with the admin and the demo staff rows
-- [ ] Restarting the server does not add them again
-- [ ] All the query functions are exported
+- [x] `server/parking.db` exists with the admin and the demo staff rows
+- [x] Restarting the server does not add them again
+- [x] All the query functions are exported
