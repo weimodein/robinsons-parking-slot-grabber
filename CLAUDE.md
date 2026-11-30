@@ -39,17 +39,17 @@ Seeded login: `ADMIN_USERNAME` / `ADMIN_PASSWORD` from `server/.env` (defaults `
 - `requireAuth` re-checks `is_active` in the DB on every request. Admin staff queries always include `role = 'STAFF'`.
 - Never return `password_hash` from any route.
 
-## Client rules (Clean Minimal design)
+## Client rules (Teal Cards design)
 
-- Use only the tokens from `client/src/index.css` `@theme`: `bg-bg`, `bg-surface`, `border-line`, `border-line-strong`, `bg-divider`, `bg-occupied`, `text-ink`, `text-ink-2`, `text-ink-3`, `bg-accent`/`text-accent`/`ring-accent`, `text-success`, `text-danger`, `bg-success-dot`, `bg-danger-dot`. Don't use raw Tailwind palette colours (`bg-blue-600`), and don't add new colours without asking.
-- Reuse `components/ui.jsx` (`Card`, `CardTitle`, `Field`, `inputClass`, `Button`, `StatusBar`). Don't re-type their class lists, and don't use `@apply` or extra CSS files.
-- Layout: `main` is `grid grid-cols-12 gap-6 px-8 py-6`, with each column `col-span-12 flex flex-col gap-6 lg:col-span-N`. The last card in each column gets `flex-1` so columns end on one line. Dashboard spans are 3 / 6 / 3, admin 8 / 4, admin map 9 / 3. The status bar is `col-span-12`.
+- Use only the tokens from `client/src/index.css` `@theme`: `bg-bg`, `bg-surface`, `border-line`, `border-line-strong`, `bg-divider`, `bg-occupied`, `text-ink`, `text-ink-2`, `text-ink-3`, `bg-accent`/`text-accent`/`ring-accent`, `bg-tint`, `border-tint-line`, `from-brand-dark`/`to-brand` (header banner only), `text-success`, `text-danger`, `bg-success-dot`, `bg-danger-dot`. Don't use raw Tailwind palette colours (`bg-blue-600`), and don't add new colours without asking.
+- Reuse `components/ui.jsx` (`Card`, `CardTitle`, `Pill`, `Field`, `inputClass`, `Button`, `StatusBar`) and the inline icons in `components/icons.jsx`. Don't re-type their class lists, and don't use `@apply` or extra CSS files.
+- Layout: `main` is `grid grid-cols-12 gap-6 px-8 py-6`, with each column `col-span-12 flex flex-col gap-6 lg:col-span-N`. The last card in each column gets `flex-1` so columns end on one line. Dashboard spans are 4 / 8, admin 8 / 4, admin map 9 / 3. The status bar is `col-span-12`.
 - Slot tiles always sit in `grid grid-cols-6 gap-2` so columns line up across rows. Mark the just-issued tile with `ring-2 ring-inset ring-accent` (inset, so the tile never changes size).
 - **Tailwind gotcha:** write whole class names in code (`occ ? 'bg-occupied' : 'bg-surface'`). Never build one (`` `bg-${x}` ``). The only inline `style` is the summary bar width.
 - Accessibility: use real `<label>` and `<button>` elements. A free tile is a `<button>` with an `aria-label` like `"Car slot 2, free"`.
 - Show times with `toLocaleString()`/`toLocaleTimeString()` (Manila time).
 - All API calls go through `src/api.js`. Show server error messages in the `StatusBar` exactly as returned.
-- Match the mockup: https://claude.ai/artifact/LzipnyM4ZStpJoY1pqtAyK#artboard-Minimal
+- Match the approved reference: teal header banner, rounded-2xl white cards with an icon badge, mint (`bg-tint`) accents. The old Clean Minimal mockup no longer applies.
 
 ## Done means
 

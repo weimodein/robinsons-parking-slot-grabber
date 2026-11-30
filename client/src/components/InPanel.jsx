@@ -1,16 +1,17 @@
 import { Card, CardTitle, Field, Button, inputClass } from './ui.jsx';
-import { SECTIONS, ordinal } from '../format.js';
+import { CarIcon, TicketIcon, SearchIcon } from './icons.jsx';
+import { SECTIONS, ordinal, slotCode } from '../format.js';
 
 const MAX_SLOT = { MOTORCYCLE: 4, ELECTRIC: 4, CAR: 6 };
 
-// "Vehicle in" card. The server checks every field, so the form is only a set of inputs.
+// "Vehicle Entry" card. The server checks every field, so the form is only a set of inputs.
 // Props: { form, setForm, onAvailability, onIssue }
 export default function InPanel({ form, setForm, onAvailability, onIssue }) {
   const set = (key) => (e) => setForm({ ...form, [key]: e.target.value });
 
   return (
     <Card>
-      <CardTitle title="Vehicle in" meta="Entry" />
+      <CardTitle title="Vehicle Entry" subtitle="Enter vehicle details and choose a slot." icon={<CarIcon className="size-6" />} />
       <form
         noValidate
         className="flex flex-col gap-4"
@@ -19,14 +20,16 @@ export default function InPanel({ form, setForm, onAvailability, onIssue }) {
           onIssue();
         }}
       >
-        <Field label="Plate No.">
-          <input className={inputClass} autoComplete="off" value={form.plateNo} onChange={set('plateNo')} />
-        </Field>
-        <Field label="Model">
-          <input className={inputClass} autoComplete="off" value={form.model} onChange={set('model')} />
-        </Field>
-        <div className="grid grid-cols-2 gap-3">
-          <Field label="Type">
+        <div className="grid grid-cols-2 gap-4">
+          <Field label="Plate No.">
+            <input className={inputClass} autoComplete="off" value={form.plateNo} onChange={set('plateNo')} />
+          </Field>
+          <Field label="Model">
+            <input className={inputClass} autoComplete="off" value={form.model} onChange={set('model')} />
+          </Field>
+        </div>
+        <div className="grid grid-cols-2 gap-4">
+          <Field label="Vehicle Type">
             <select className={inputClass} value={form.type} onChange={set('type')}>
               <option value="">Select</option>
               {SECTIONS.map((s) => (
@@ -43,7 +46,7 @@ export default function InPanel({ form, setForm, onAvailability, onIssue }) {
             </select>
           </Field>
         </div>
-        <Field label={`Slot (1–${MAX_SLOT[form.type] ?? 6})`}>
+        <Field label="Slot Number" hint={`1–${MAX_SLOT[form.type] ?? 6}${form.type && form.slot ? `  ·  ${slotCode(form.type, form.slot)}` : ''}`}>
           <input
             className={inputClass}
             type="number"
@@ -54,9 +57,9 @@ export default function InPanel({ form, setForm, onAvailability, onIssue }) {
             onChange={set('slot')}
           />
         </Field>
-        <div className="grid grid-cols-2 gap-3">
-          <Button type="button" variant="secondary" onClick={onAvailability}>Availability</Button>
-          <Button type="submit">Issue ticket</Button>
+        <div className="grid grid-cols-2 gap-4 pt-1">
+          <Button type="submit"><TicketIcon className="size-5" />Issue Ticket</Button>
+          <Button type="button" variant="secondary" onClick={onAvailability}><SearchIcon className="size-5" />Check Availability</Button>
         </div>
       </form>
     </Card>

@@ -1,40 +1,69 @@
-// Shared UI pieces for the Clean Minimal design. Class lists come from SPEC.md → Design direction.
-// Ready to use: M6 and M7 build on these.
+// Shared UI pieces for the Teal Cards design. Class lists come from SPEC.md → Design direction.
 
 export function Card({ className = '', children }) {
-  return <section className={`flex flex-col gap-4 rounded-xl border border-line bg-surface p-6 ${className}`}>{children}</section>;
+  return <section className={`flex flex-col gap-5 rounded-2xl border border-line bg-surface p-6 shadow-sm ${className}`}>{children}</section>;
 }
 
-export function CardTitle({ title, meta, children }) {
+// Heading row: optional icon badge, title, optional subtitle, and a right-hand slot (children, or a small meta string).
+export function CardTitle({ title, subtitle, icon, meta, children }) {
   return (
-    <div className="flex min-h-6 items-center justify-between gap-3">
-      <h2 className="text-[15px] font-semibold">{title}</h2>
-      {children ?? (meta && <span className="text-xs text-ink-3">{meta}</span>)}
+    <div className="flex min-h-11 items-center justify-between gap-4">
+      <div className="flex items-center gap-3.5">
+        {icon && <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-tint text-accent">{icon}</div>}
+        <div>
+          <h2 className="text-xl font-bold leading-tight tracking-tight">{title}</h2>
+          {subtitle && <p className="text-sm text-ink-3">{subtitle}</p>}
+        </div>
+      </div>
+      {children ?? (meta && <span className="text-sm text-ink-3">{meta}</span>)}
     </div>
   );
 }
 
-export function Field({ label, children }) {
-  return <label className="flex flex-col gap-1.5 text-xs font-medium text-ink-2">{label}{children}</label>;
+// A small rounded label, for example "Available slots 13 / 14".
+export function Pill({ children, className = '' }) {
+  return (
+    <span className={`inline-flex h-10 items-center gap-2.5 rounded-lg border border-tint-line bg-tint px-4 text-sm font-medium ${className}`}>
+      {children}
+    </span>
+  );
+}
+
+export function Field({ label, hint, children }) {
+  return (
+    <label className="flex flex-col gap-2 text-sm font-medium text-ink">
+      <span className="flex items-center justify-between">
+        {label}
+        {hint && <span className="text-xs font-normal text-ink-3">{hint}</span>}
+      </span>
+      {children}
+    </label>
+  );
 }
 
 export const inputClass =
-  'h-10 rounded-lg border border-line-strong bg-surface px-3 text-sm text-ink focus:outline-2 focus:outline-accent';
+  'h-12 w-full rounded-lg border border-line-strong bg-surface px-4 text-[15px] font-normal text-ink placeholder:text-ink-3 focus:outline-2 focus:outline-accent';
 
 const buttonVariants = {
-  primary: 'bg-accent text-white font-semibold hover:bg-accent-hover',
-  secondary: 'border border-line-strong bg-surface text-ink font-medium hover:bg-divider',
-  dark: 'bg-ink text-white font-semibold',
+  primary: 'bg-accent text-white hover:bg-accent-hover',
+  secondary: 'border border-accent bg-surface text-accent hover:bg-tint',
 };
 
-export function Button({ variant = 'primary', className = '', ...props }) {
-  return <button className={`h-11 rounded-lg px-4 text-sm disabled:opacity-50 ${buttonVariants[variant]} ${className}`} {...props} />;
+export function Button({ variant = 'primary', className = '', children, ...props }) {
+  return (
+    <button
+      className={`inline-flex h-12 items-center justify-center gap-2 rounded-lg px-4 text-[15px] font-semibold disabled:opacity-50 ${buttonVariants[variant]} ${className}`}
+      {...props}
+    >
+      {children}
+    </button>
+  );
 }
 
 export function StatusBar({ message, kind = 'success' }) {
   if (!message) return null;
   return (
-    <div role="status" aria-live="polite" className="col-span-12 flex h-12 items-center gap-2.5 rounded-xl border border-line bg-surface px-5 text-sm">
+    <div role="status" aria-live="polite" className="col-span-12 flex h-12 items-center gap-2.5 rounded-xl border border-line bg-surface px-5 text-sm shadow-sm">
       <span className={`size-2 rounded-full ${kind === 'error' ? 'bg-danger-dot' : 'bg-success-dot'}`} />
       <span className={kind === 'error' ? 'text-danger' : 'text-ink'}>{message}</span>
     </div>

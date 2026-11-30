@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api, homeFor } from '../api.js';
 import { Card, Field, Button, inputClass } from '../components/ui.jsx';
+import { ParkingIcon } from '../components/icons.jsx';
 
 // Spec: specs/M4-authentication.md · Layout: SPEC.md → UI screens → 1. Login
 export default function Login() {
@@ -29,10 +30,14 @@ export default function Login() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-bg font-sans text-ink">
       <Card className="w-[400px]">
-        <div className="flex items-center gap-3">
-          <div className="flex size-8 items-center justify-center rounded-lg bg-ink text-[15px] font-bold text-white">P</div>
-          <span className="text-[15px] font-semibold">Robinsons Parking</span>
-          <span className="text-[15px] text-ink-3">Slot Grabber</span>
+        <div className="flex items-center gap-3.5">
+          <div className="flex size-11 items-center justify-center rounded-xl bg-accent text-white">
+            <ParkingIcon className="size-7" />
+          </div>
+          <div>
+            <h1 className="text-xl font-bold leading-tight tracking-tight">Robinsons Parking</h1>
+            <p className="text-sm text-ink-3">Slot Grabber System</p>
+          </div>
         </div>
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           <Field label="Username">

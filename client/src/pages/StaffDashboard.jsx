@@ -6,7 +6,6 @@ import InPanel from '../components/InPanel.jsx';
 import OutPanel from '../components/OutPanel.jsx';
 import FloorMap from '../components/FloorMap.jsx';
 import TicketCard from '../components/TicketCard.jsx';
-import FloorSummary from '../components/FloorSummary.jsx';
 import { StatusBar } from '../components/ui.jsx';
 
 const EMPTY_FORM = { plateNo: '', model: '', type: '', floor: '', slot: '' };
@@ -96,13 +95,12 @@ export default function StaffDashboard() {
     <div className="min-h-screen bg-bg font-sans text-ink">
       <Header user={user} />
       <main className="grid grid-cols-12 gap-6 px-8 py-6">
-        <div className="col-span-12 flex flex-col gap-6 lg:col-span-3">
+        <div className="col-span-12 flex flex-col gap-6 lg:col-span-4">
           <InPanel form={form} setForm={setForm} onAvailability={checkAvailability} onIssue={issue} />
           <OutPanel className="flex-1" onRelease={release} />
         </div>
-        <div className="col-span-12 flex flex-col gap-6 lg:col-span-6">
+        <div className="col-span-12 flex flex-col gap-6 lg:col-span-8">
           <FloorMap
-            className="flex-1"
             map={map}
             floor={floor}
             setFloor={setFloor}
@@ -110,10 +108,7 @@ export default function StaffDashboard() {
             highlight={highlight}
             onPick={pick}
           />
-        </div>
-        <div className="col-span-12 flex flex-col gap-6 lg:col-span-3">
-          <TicketCard ticket={ticket} />
-          <FloorSummary className="flex-1" map={map} floor={floor} />
+          <TicketCard className="flex-1" ticket={ticket} />
         </div>
         <StatusBar message={status.message} kind={status.kind} />
       </main>

@@ -1,19 +1,23 @@
 @import "tailwindcss";
 
-/* Design tokens: Clean Minimal (specs/M6-staff-dashboard.md) */
+/* Design tokens: Teal Cards (see specs/SPEC.md → Design direction) */
 @theme {
-  --font-sans: "Inter", system-ui, sans-serif;
-  --color-bg: #F7F8FA;
+  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --color-bg: #F1F5F9;
   --color-surface: #FFFFFF;
-  --color-line: #E5E7EB;
-  --color-line-strong: #D1D5DB;
-  --color-divider: #F3F4F6;
+  --color-line: #E2E8F0;
+  --color-line-strong: #CBD5E1;
+  --color-divider: #EEF2F6;
   --color-occupied: #E5E7EB;
-  --color-ink: #111827;
-  --color-ink-2: #4B5563;
-  --color-ink-3: #6B7280;
-  --color-accent: #2563EB;
-  --color-accent-hover: #1D4ED8;
+  --color-ink: #0F1F26;
+  --color-ink-2: #475569;
+  --color-ink-3: #64748B;
+  --color-accent: #0B6B5B;
+  --color-accent-hover: #09564A;
+  --color-tint: #E3F3EE;
+  --color-tint-line: #B7DDD1;
+  --color-brand-dark: #07403E;
+  --color-brand: #0E6B5C;
   --color-success: #047857;
   --color-success-dot: #059669;
   --color-danger: #B91C1C;

@@ -7,6 +7,12 @@ export const SECTIONS = [
   { type: 'CAR', label: 'Car' },
 ];
 
+// Short slot code shown on tiles: M1, EV2, C3.
+const CODE_PREFIX = { MOTORCYCLE: 'M', ELECTRIC: 'EV', CAR: 'C' };
+export function slotCode(type, slot) {
+  return CODE_PREFIX[type] ? `${CODE_PREFIX[type]}${slot}` : '';
+}
+
 export function typeLabel(type) {
   return SECTIONS.find((s) => s.type === type)?.label ?? type;
 }

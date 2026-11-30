@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { api, getUser } from '../api.js';
 import Header from '../components/Header.jsx';
 import { Card, CardTitle, Field, Button, StatusBar, inputClass } from '../components/ui.jsx';
+import { UsersIcon } from '../components/icons.jsx';
 
 const EMPTY_ADD = { username: '', fullName: '', password: '' };
 const actionClass = 'text-[13px] text-ink-2 hover:text-ink';
@@ -88,7 +89,7 @@ export default function AdminStaff() {
       <main className="grid grid-cols-12 gap-6 px-8 py-6">
         <div className="col-span-12 flex flex-col gap-6 lg:col-span-8">
           <Card className="flex-1">
-            <CardTitle title="Staff accounts" meta={`${staff.length} staff`} />
+            <CardTitle title="Staff accounts" subtitle="Add, edit, or deactivate staff." icon={<UsersIcon className="size-6" />} meta={`${staff.length} staff`} />
             <table className="w-full text-left text-sm">
               <thead>
                 <tr className="text-xs text-ink-3">
