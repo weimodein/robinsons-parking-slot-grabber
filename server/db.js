@@ -43,10 +43,7 @@ const insertUser = db.prepare(
 if (!db.prepare("SELECT 1 FROM users WHERE role = 'ADMIN'").get()) {
   insertUser.run('admin', bcrypt.hashSync('admin123', 10), 'Administrator', 'ADMIN');
 }
-// Test account for M5/M6. Deactivate or delete it before the demo (M8).
-if (!db.prepare("SELECT 1 FROM users WHERE role = 'STAFF'").get()) {
-  insertUser.run('demo', bcrypt.hashSync('demo123', 10), 'Demo Staff', 'STAFF');
-}
+// The M2 test account `demo` / `demo123` is no longer seeded (removed in M8). Create staff from the admin page.
 
 // ---- Ticket queries ----
 const insertTicketRow = db.prepare(

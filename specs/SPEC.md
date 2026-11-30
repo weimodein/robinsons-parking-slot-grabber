@@ -232,7 +232,7 @@ CREATE TABLE IF NOT EXISTS tickets (
 );
 ```
 
-- Seed: if no `ADMIN` row exists, insert `admin` / `admin123` (bcrypt-hashed). For testing before the admin pages exist, also seed a `demo` / `demo123` staff account if no `STAFF` row exists; delete it before the demo.
+- Seed: if no `ADMIN` row exists, insert `admin` / `admin123` (bcrypt-hashed). Until M8 a `demo` / `demo123` staff account was also seeded for testing before the admin pages existed; M8 removed that seed, so staff are created from the admin page.
 - Deleting a staff member who has tickets: set `is_active = 0` instead, so the ticket history stays valid.
 - Times: every timestamp is stored as a UTC ISO string. The browser shows it in local time (Asia/Manila, UTC+8) with `toLocaleString()`.
 
@@ -461,18 +461,18 @@ This leaves up to 30 minutes of buffer in a 3-hour window.
 
 ## Acceptance checklist
 
-- [ ] Admin logs in and creates staff `juan`; `juan` logs in and sees the dashboard
-- [ ] Staff cannot open `/admin/staff` (blocked in the UI and with a 403 from the API)
-- [ ] View Availability on an empty 1st Floor CAR lists slots 1–6
-- [ ] Issue Ticket for Car, 1st Floor, slot 3 returns T-0001, slot 3 turns grey, and the ticket card shows `1st Floor > CAR > Slot 3`
-- [ ] Issuing slot 3 again is rejected with “Slot 3 is already occupied.”
-- [ ] Car slot 7, Motorcycle slot 5, slot 2.5, floor 4, and an unknown type all return 400 (never 500)
-- [ ] After filling all 6 car slots on 1st Floor, both View Availability and Issue Ticket say the section is full
-- [ ] Release T-0001 turns slot 3 white again; releasing T-0001 a second time says “not found”
-- [ ] A slot taken in one browser appears grey in a second browser within 5 seconds
-- [ ] Restarting the server keeps the occupied slots, and the next ticket number does not repeat
-- [ ] Time In on the ticket card matches the clock in Manila
-- [ ] A deactivated staff member cannot log in, and one who is already logged in is logged out on their next action
-- [ ] The admin cannot deactivate or delete the admin account
+- [x] Admin logs in and creates staff `juan`; `juan` logs in and sees the dashboard
+- [x] Staff cannot open `/admin/staff` (blocked in the UI and with a 403 from the API)
+- [x] View Availability on an empty 1st Floor CAR lists slots 1–6
+- [x] Issue Ticket for Car, 1st Floor, slot 3 returns T-0001, slot 3 turns grey, and the ticket card shows `1st Floor > CAR > Slot 3`
+- [x] Issuing slot 3 again is rejected with “Slot 3 is already occupied.”
+- [x] Car slot 7, Motorcycle slot 5, slot 2.5, floor 4, and an unknown type all return 400 (never 500)
+- [x] After filling all 6 car slots on 1st Floor, both View Availability and Issue Ticket say the section is full
+- [x] Release T-0001 turns slot 3 white again; releasing T-0001 a second time says “not found”
+- [x] A slot taken in one browser appears grey in a second browser within 5 seconds
+- [x] Restarting the server keeps the occupied slots, and the next ticket number does not repeat
+- [x] Time In on the ticket card matches the clock in Manila
+- [x] A deactivated staff member cannot log in, and one who is already logged in is logged out on their next action
+- [x] The admin cannot deactivate or delete the admin account
 
 **Stretch goals, only if time is left:** a recent tickets table, a count of free slots per section on the map, and bubble sort of the active tickets by time in for a “longest parked” list.

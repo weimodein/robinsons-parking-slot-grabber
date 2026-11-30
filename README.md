@@ -14,7 +14,7 @@ cd server && npm install && npm run dev      # API on http://localhost:3001
 cd client && npm install && npm run dev      # UI on http://localhost:5173 (proxies /api → 3001)
 ```
 
-Seeded logins (created in M2): admin `admin` / `admin123` · test staff `demo` / `demo123` (delete before the demo)
+Seeded login: admin `admin` / `admin123`. Create staff accounts (for example `juan`) from the admin page.
 
 ## How to use this template
 

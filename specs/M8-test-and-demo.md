@@ -8,28 +8,28 @@ Every acceptance check passes, the database is reset, and a 2-minute demo is rea
 
 ## Tasks
 
-- [ ] Run the acceptance checklist below and fix anything that fails
-- [ ] Remove the M1 "Tailwind is working" badge if it is still there
-- [ ] `grep -rn "TODO (M" server client/src` returns nothing important
-- [ ] `rm -f server/parking.db*` and restart, so the demo starts at T-0001
-- [ ] Delete the seeded `demo` staff account from the admin page (or remove its seed) before presenting
-- [ ] Rehearse the demo script once
+- [x] Run the acceptance checklist below and fix anything that fails
+- [x] Remove the M1 "Tailwind is working" badge if it is still there
+- [x] `grep -rn "TODO (M" server client/src` returns nothing important
+- [x] `rm -f server/parking.db*` and restart, so the demo starts at T-0001
+- [x] Delete the seeded `demo` staff account from the admin page (or remove its seed) before presenting
+- [x] Rehearse the demo script once
 
 ## Acceptance checklist
 
-- [ ] Admin logs in and creates staff `juan`; `juan` logs in and sees the dashboard
-- [ ] Staff cannot open `/admin/staff` (blocked in the UI and with a 403 from the API)
-- [ ] View Availability on an empty 1st Floor CAR lists slots 1–6
-- [ ] Issue Ticket for Car, 1st Floor, slot 3 returns T-0001, slot 3 turns grey, and the ticket card shows `1st Floor > CAR > Slot 3`
-- [ ] Issuing slot 3 again is rejected with "Slot 3 is already occupied."
-- [ ] Car slot 7, Motorcycle slot 5, slot 2.5, floor 4, and an unknown type all return 400 (never 500)
-- [ ] After filling all 6 car slots on 1st Floor, both View Availability and Issue Ticket say the section is full
-- [ ] Release T-0001 turns slot 3 white again; releasing T-0001 a second time says "not found"
-- [ ] A slot taken in one browser appears grey in a second browser within 5 seconds
-- [ ] Restarting the server keeps the occupied slots, and the next ticket number does not repeat
-- [ ] Time In on the ticket card matches the clock in Manila
-- [ ] A deactivated staff member cannot log in, and one who is already logged in is logged out on their next action
-- [ ] The admin cannot deactivate or delete the admin account
+- [x] Admin logs in and creates staff `juan`; `juan` logs in and sees the dashboard
+- [x] Staff cannot open `/admin/staff` (blocked in the UI and with a 403 from the API)
+- [x] View Availability on an empty 1st Floor CAR lists slots 1–6
+- [x] Issue Ticket for Car, 1st Floor, slot 3 returns T-0001, slot 3 turns grey, and the ticket card shows `1st Floor > CAR > Slot 3`
+- [x] Issuing slot 3 again is rejected with "Slot 3 is already occupied."
+- [x] Car slot 7, Motorcycle slot 5, slot 2.5, floor 4, and an unknown type all return 400 (never 500)
+- [x] After filling all 6 car slots on 1st Floor, both View Availability and Issue Ticket say the section is full
+- [x] Release T-0001 turns slot 3 white again; releasing T-0001 a second time says "not found"
+- [x] A slot taken in one browser appears grey in a second browser within 5 seconds
+- [x] Restarting the server keeps the occupied slots, and the next ticket number does not repeat
+- [x] Time In on the ticket card matches the clock in Manila
+- [x] A deactivated staff member cannot log in, and one who is already logged in is logged out on their next action
+- [x] The admin cannot deactivate or delete the admin account
 
 ## Demo script (2 minutes)
 
@@ -48,5 +48,5 @@ Every acceptance check passes, the database is reset, and a 2-minute demo is rea
 
 ## Done when
 
-- [ ] Every box above is ticked
-- [ ] The database is fresh and the demo is rehearsed
+- [x] Every box above is ticked
+- [x] The database is fresh and the demo is rehearsed
