@@ -21,6 +21,12 @@
   --color-tint-line: #B7DDD1;
   --color-brand-dark: #07403E;
   --color-brand: #0E6B5C;
+  /* Login screen only */
+  --color-login-bg: #0C3834;
+  --color-login-shape: #124842;
+  --color-login-panel: #24514A;
+  --color-login-field: #163A34;
+  --color-mint: #7CC9BE;
   --color-success: #047857;
   --color-success-dot: #059669;
   --color-danger: #B91C1C;

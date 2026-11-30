@@ -1,5 +1,5 @@
 import { NavLink, useNavigate } from 'react-router-dom';
-import { ParkingIcon } from './icons.jsx';
+import { ParkingIcon, WindowGrid } from './icons.jsx';
 
 // Shared header banner. Props: { user: { fullName, role }, tabs?: boolean, children? }
 // children = optional content in the middle of the banner (the dashboard puts its status message there).
@@ -19,18 +19,7 @@ export default function Header({ user, tabs = false, children }) {
   return (
     <header className="relative overflow-hidden bg-linear-to-r from-brand-dark to-brand text-white">
       {/* Decorative window grid, fading out to the left */}
-      <svg
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-0 h-full w-1/2 opacity-15 [mask-image:linear-gradient(to_left,black,transparent)]"
-        preserveAspectRatio="xMaxYMid slice"
-        viewBox="0 0 400 96"
-      >
-        {Array.from({ length: 6 }).map((_, row) =>
-          Array.from({ length: 16 }).map((_, col) => (
-            <rect key={`${row}-${col}`} x={col * 26 + 4} y={row * 16 + 2} width="20" height="11" rx="1.5" fill="white" />
-          ))
-        )}
-      </svg>
+      <WindowGrid className="pointer-events-none absolute inset-y-0 right-0 h-full w-1/2 opacity-15 [mask-image:linear-gradient(to_left,black,transparent)]" />
 
       <div className="relative flex min-h-20 flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 py-3 short:min-h-[4.5rem] short:py-2">
         <div className="flex items-center gap-5">

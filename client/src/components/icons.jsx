@@ -97,3 +97,21 @@ export const UsersIcon = (p) => (
     <path d="M3 19c0-3.2 2.7-5 6-5s6 1.8 6 5M16 5.2a3.2 3.2 0 0 1 0 5.6M18 14.4c1.8.7 3 2.2 3 4.6" />
   </Icon>
 );
+
+// Decorative grid of building windows (header banner and login panel). Draws white; set opacity and fading from className.
+export function WindowGrid({ className = '', rows = 6, cols = 16 }) {
+  return (
+    <svg
+      aria-hidden="true"
+      className={className}
+      preserveAspectRatio="xMaxYMid slice"
+      viewBox={`0 0 ${cols * 26} ${rows * 16}`}
+    >
+      {Array.from({ length: rows }).map((_, row) =>
+        Array.from({ length: cols }).map((_, col) => (
+          <rect key={`${row}-${col}`} x={col * 26 + 4} y={row * 16 + 2} width="20" height="11" rx="1.5" fill="white" />
+        ))
+      )}
+    </svg>
+  );
+}
