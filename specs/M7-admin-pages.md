@@ -17,14 +17,14 @@ The admin can create, edit, reset, deactivate, and delete staff accounts, and vi
 
 ## Tasks
 
-- [ ] Routes (all `requireAuth` + `requireRole('ADMIN')`, all filtered by `role = 'STAFF'`): `GET` and `POST /api/admin/staff`, `PUT` and `DELETE /api/admin/staff/:id`
-- [ ] Validation: blank field or password under 6 characters → 400; duplicate username → 409; id not a STAFF row → 404
-- [ ] `Header` tabs: active tab `text-ink` with a 2 px `border-accent` underline, the other `text-ink-2`
-- [ ] Staff table card (`lg:col-span-8`): Username, Full Name, Status pill, Created (local date), Actions (Edit, Reset password, Deactivate/Activate, Delete in `text-danger`); 52 px rows with `border-divider` lines
-- [ ] Add staff card (`lg:col-span-4`): Username, Full Name, Password, full-width primary **Add staff**
-- [ ] Edit and Reset password reuse the right card as "Edit juan" with Save and Cancel (no modal)
-- [ ] Delete: show "Staff has ticket history, so the account was deactivated instead." when the server only deactivates
-- [ ] `AdminMap`: `FloorMap readOnly` in `lg:col-span-9`, `FloorSummary` in `lg:col-span-3`
+- [x] Routes (all `requireAuth` + `requireRole('ADMIN')`, all filtered by `role = 'STAFF'`): `GET` and `POST /api/admin/staff`, `PUT` and `DELETE /api/admin/staff/:id`
+- [x] Validation: blank field or password under 6 characters → 400; duplicate username → 409; id not a STAFF row → 404
+- [x] `Header` tabs: active tab `text-ink` with a 2 px `border-accent` underline, the other `text-ink-2`
+- [x] Staff table card (`lg:col-span-8`): Username, Full Name, Status pill, Created (local date), Actions (Edit, Reset password, Deactivate/Activate, Delete in `text-danger`); 52 px rows with `border-divider` lines
+- [x] Add staff card (`lg:col-span-4`): Username, Full Name, Password, full-width primary **Add staff**
+- [x] Edit and Reset password reuse the right card as "Edit juan" with Save and Cancel (no modal)
+- [x] Delete: show "Staff has ticket history, so the account was deactivated instead." when the server only deactivates
+- [x] `AdminMap`: `FloorMap readOnly` in `lg:col-span-9`, `FloorSummary` in `lg:col-span-3`
 
 ## Reference
 
@@ -50,6 +50,6 @@ Create `juan` → log in as `juan` in a second browser → deactivate `juan` fro
 
 ## Done when
 
-- [ ] Every admin action works and shows its status message
-- [ ] The admin account never appears in the list and cannot be changed
-- [ ] `/admin/map` shows the live map with no clickable tiles
+- [x] Every admin action works and shows its status message
+- [x] The admin account never appears in the list and cannot be changed
+- [x] `/admin/map` shows the live map with no clickable tiles

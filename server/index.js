@@ -3,6 +3,7 @@
 const express = require('express');
 const cors = require('cors');
 const { login, requireAuth, requireRole } = require('./auth');
+const { listStaff, createStaff, updateStaff, deleteOrDeactivateStaff } = require('./db');
 const { err, getMap, viewAvailability, issueTicket, releaseSlot, normalizeTicketNo } = require('./parkingLot');
 
 const PORT = Number(process.env.PORT) || 3001;
@@ -60,8 +61,60 @@ app.post('/api/parking/release', staffOnly, (req, res) => {
   res.json(releaseSlot(ticketNo, req.user.id));
 });
 
-// TODO (M7): admin staff routes (requireAuth + requireRole('ADMIN'))
-//   GET/POST /api/admin/staff, PUT/DELETE /api/admin/staff/:id
+// M7 · admin staff routes. db.js only ever touches rows with role = 'STAFF', so the admin account
+// can never be listed, edited, deactivated, or deleted from here.
+const adminOnly = [requireAuth, requireRole('ADMIN')];
+const BAD_STAFF = 'Username, full name, and a password of at least 6 characters are required.';
+const NO_STAFF = 'Staff account not found.';
+
+// A password is kept exactly as typed (not trimmed). It must be a string of at least 6 characters.
+const goodPassword = (p) => typeof p === 'string' && p.length >= 6;
+
+app.get('/api/admin/staff', adminOnly, (req, res) => {
+  res.json(listStaff());
+});
+
+app.post('/api/admin/staff', adminOnly, (req, res) => {
+  const b = req.body ?? {};
+  const username = str(b.username);
+  const fullName = str(b.fullName);
+  if (!username || !fullName || !goodPassword(b.password)) throw err(BAD_STAFF, 400);
+  try {
+    res.status(201).json(createStaff({ username, password: b.password, fullName }));
+  } catch (e) {
+    if (e.code === 'SQLITE_CONSTRAINT_UNIQUE') throw err('Username already exists.', 409);
+    throw e;
+  }
+});
+
+app.put('/api/admin/staff/:id', adminOnly, (req, res) => {
+  const id = Number(req.params.id);
+  const b = req.body ?? {};
+  const changes = {};
+  if (b.fullName !== undefined) {
+    changes.fullName = str(b.fullName);
+    if (!changes.fullName) throw err(BAD_STAFF, 400);
+  }
+  if (b.password !== undefined) {
+    if (!goodPassword(b.password)) throw err(BAD_STAFF, 400);
+    changes.password = b.password;
+  }
+  if (b.isActive !== undefined) {
+    if (typeof b.isActive !== 'boolean') throw err(BAD_STAFF, 400);
+    changes.isActive = b.isActive;
+  }
+  const staff = Number.isInteger(id) ? updateStaff(id, changes) : null;
+  if (!staff) throw err(NO_STAFF, 404);
+  res.json(staff);
+});
+
+app.delete('/api/admin/staff/:id', adminOnly, (req, res) => {
+  const id = Number(req.params.id);
+  const result = Number.isInteger(id) ? deleteOrDeactivateStaff(id) : null;
+  if (!result) throw err(NO_STAFF, 404);
+  if (result.deleted) return res.status(204).end();
+  res.json({ deactivated: true }); // has ticket history, so the row is kept
+});
 
 // Error handler, keep it LAST. Added in M4 because login needs JSON errors; M5 reuses it.
 // The parameter is named `e` so it does not shadow the err() helper imported above.
