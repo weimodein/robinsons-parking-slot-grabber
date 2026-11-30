@@ -21,16 +21,16 @@ A staff member can check availability, issue a ticket, watch the slot turn grey,
 
 ## Tasks
 
-- [ ] `Header`: logo mark, "Robinsons Parking", "Slot Grabber"; user name and Log out on the right (clears `localStorage`, goes to `/login`)
-- [ ] `StaffDashboard` grid: left `lg:col-span-3` (InPanel, OutPanel `flex-1`), middle `lg:col-span-6` (FloorMap `flex-1`), right `lg:col-span-3` (TicketCard, FloorSummary `flex-1`), `StatusBar` across `col-span-12`
-- [ ] `InPanel`: Plate No., Model, Type and Floor side by side, Slot (max 4 / 4 / 6 by type); secondary **Availability** and primary **Issue ticket** side by side
-- [ ] `OutPanel`: Ticket No. and the dark **Release slot** button
-- [ ] `FloorMap`: segmented tabs; per section a label + "3 of 4 free" and a `grid-cols-6` tile grid; free tiles are `<button>`s that fill Type, Floor, and Slot when clicked; occupied tiles show the plate; just issued gets the accent ring; legend at the bottom with `mt-auto`
-- [ ] `TicketCard`: the last issued ticket, or "No ticket issued yet"
-- [ ] `FloorSummary`: title = the selected floor, meta "8 of 14 free", one bar per section
-- [ ] Availability: show "CAR on 1st Floor: slots 2, 4, 6 free" (or "No free CAR slot on 1st Floor.") and ring those tiles until the next action
-- [ ] Issue / Release: show the server's message in the status bar (green dot = success, red dot = error), then refresh the map
-- [ ] Refresh the map every 5 s with `setInterval`, cleared on unmount
+- [x] `Header`: logo mark, "Robinsons Parking", "Slot Grabber"; user name and Log out on the right (clears `localStorage`, goes to `/login`)
+- [x] `StaffDashboard` grid: left `lg:col-span-3` (InPanel, OutPanel `flex-1`), middle `lg:col-span-6` (FloorMap `flex-1`), right `lg:col-span-3` (TicketCard, FloorSummary `flex-1`), `StatusBar` across `col-span-12`
+- [x] `InPanel`: Plate No., Model, Type and Floor side by side, Slot (max 4 / 4 / 6 by type); secondary **Availability** and primary **Issue ticket** side by side
+- [x] `OutPanel`: Ticket No. and the dark **Release slot** button
+- [x] `FloorMap`: segmented tabs; per section a label + "3 of 4 free" and a `grid-cols-6` tile grid; free tiles are `<button>`s that fill Type, Floor, and Slot when clicked; occupied tiles show the plate; just issued gets the accent ring; legend at the bottom with `mt-auto`
+- [x] `TicketCard`: the last issued ticket, or "No ticket issued yet"
+- [x] `FloorSummary`: title = the selected floor, meta "8 of 14 free", one bar per section
+- [x] Availability: show "CAR on 1st Floor: slots 2, 4, 6 free" (or "No free CAR slot on 1st Floor.") and ring those tiles until the next action
+- [x] Issue / Release: show the server's message in the status bar (green dot = success, red dot = error), then refresh the map
+- [x] Refresh the map every 5 s with `setInterval`, cleared on unmount
 
 ## Reference
 
@@ -65,6 +65,6 @@ Log in as `demo` / `demo123`. Then: Availability → issue Car 1st Floor slot 3 
 
 ## Done when
 
-- [ ] The full issue → release cycle works in the browser
-- [ ] The three columns share a top and bottom edge at 1280 px wide
-- [ ] Every error from the validation table shows in the status bar with a red dot
+- [x] The full issue → release cycle works in the browser
+- [x] The three columns share a top and bottom edge at 1280 px wide
+- [x] Every error from the validation table shows in the status bar with a red dot
