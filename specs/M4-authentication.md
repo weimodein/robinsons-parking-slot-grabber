@@ -47,6 +47,6 @@ Admin and staff log in, get a JWT, and land on their own page. Every protected r
 
 ## Done when
 
-- [x] Login works for `admin` (→ `/admin/staff`) and `demo` (→ `/dashboard`)
+- [x] Login works for `admin` (→ `/admin/staff`) and a staff account created from the admin page, for example `juan` (→ `/dashboard`)
 - [x] The token is sent on every API call
 - [x] The guard redirects every role correctly

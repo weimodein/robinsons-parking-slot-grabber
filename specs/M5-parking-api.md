@@ -46,10 +46,10 @@ The four parking routes expose the array engine over HTTP, with input conversion
 
 ## Checkpoint
 
-Log in as the seeded test staff (`demo` / `demo123`) to get a token. Then, in Postman or with curl:
+Create a staff account from the admin page (these commands use `juan` / `secret1`) and log in as it to get a token. Then, in Postman or with curl:
 
 ```bash
-TOKEN=$(curl -s -X POST localhost:3001/api/auth/login -H 'Content-Type: application/json' -d '{"username":"demo","password":"demo123"}' | node -pe 'JSON.parse(require("fs").readFileSync(0)).token')
+TOKEN=$(curl -s -X POST localhost:3001/api/auth/login -H 'Content-Type: application/json' -d '{"username":"juan","password":"secret1"}' | node -pe 'JSON.parse(require("fs").readFileSync(0)).token')
 curl -s localhost:3001/api/parking/availability?floor=1\&type=car -H "Authorization: Bearer $TOKEN"
 curl -s -X POST localhost:3001/api/parking/issue -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
   -d '{"plateNo":"xyz 7788","model":"Vios","type":"car","floor":"1","slot":"3"}'

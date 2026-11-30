@@ -17,7 +17,7 @@ SQLite has both tables, the admin is seeded, and every query the later milestone
 
 - [x] Run both `CREATE TABLE` statements (below) with `db.exec(...)`
 - [x] Seed the admin if no `ADMIN` row exists: `admin` / `bcrypt.hashSync('admin123', 10)` / full name "Administrator"
-- [x] Seed a test staff account if no `STAFF` row exists: `demo` / `demo123` / "Demo Staff" (used by the M5 and M6 checkpoints; deactivate or delete it in M8)
+- [x] ~~Seed a test staff account `demo` / `demo123`~~ (removed in M8: staff are created from the admin page)
 - [x] `insertTicket(input, staffId)`: one `db.transaction`. INSERT with `ticket_no` NULL, then `UPDATE tickets SET ticket_no = ? WHERE id = ?` with `'T-' + String(id).padStart(4, '0')`. Return the vehicle record.
 - [x] `closeTicket(ticketNo, timeOut, staffId)` → `status = 'RELEASED'`, `time_out`, `released_by`
 - [x] `getActiveTickets()` → every `ACTIVE` row mapped to `{ ticketNo, plateNo, model, type, floor, slot, timeIn }`
@@ -67,11 +67,11 @@ CREATE TABLE IF NOT EXISTS tickets (
 cd server && npm run dev
 # then, in another terminal:
 node -e "const {db}=require('./db'); console.log(db.prepare('SELECT username, role FROM users').all())"
-# → [ { username: 'admin', role: 'ADMIN' }, { username: 'demo', role: 'STAFF' } ]
+# → [ { username: 'admin', role: 'ADMIN' } ]  (a `demo` staff row was also seeded until M8)
 ```
 
 ## Done when
 
-- [x] `server/parking.db` exists with the admin and the demo staff rows
+- [x] `server/parking.db` exists with the admin row
 - [x] Restarting the server does not add them again
 - [x] All the query functions are exported

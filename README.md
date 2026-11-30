@@ -16,6 +16,8 @@ cd client && npm install && npm run dev      # UI on http://localhost:5173 (prox
 
 Seeded login: admin `admin` / `admin123`. Create staff accounts (for example `juan`) from the admin page.
 
+Optional settings: copy `server/.env.example` to `server/.env` to set `PORT` and `JWT_SECRET`. The npm scripts load it automatically (Node 22.9+); without it the dev defaults are used. Set your own `JWT_SECRET` before deploying anywhere real.
+
 ## How to use this template
 
 If you build with Claude Code, `CLAUDE.md` holds the project rules: milestone order, the array rules, and the design tokens. Start a session with: *"Read CLAUDE.md and specs/M1-project-scaffold.md, then do M1."*

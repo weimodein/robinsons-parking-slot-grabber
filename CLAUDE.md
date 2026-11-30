@@ -20,7 +20,7 @@ cd client && npm install && npm run dev  # UI   → http://localhost:5173, proxi
 cd client && npm run build               # catches JSX/import errors
 ```
 
-Seeded logins: `admin` / `admin123` (ADMIN) and `demo` / `demo123` (STAFF, for testing; deleted before the demo).
+Seeded login: `admin` / `admin123` (ADMIN). There is no seeded staff account; create one (for example `juan`) from the admin page. Optional: copy `server/.env.example` to `server/.env` for `PORT` and `JWT_SECRET` (loaded by the npm scripts via `--env-file-if-exists`).
 
 ## Stack
 

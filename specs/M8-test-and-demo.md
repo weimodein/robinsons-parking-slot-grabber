@@ -37,7 +37,7 @@ Every acceptance check passes, the database is reset, and a 2-minute demo is rea
 2. **Staff** (`juan`): Availability for Car, 1st Floor → issue `XYZ 7788` to slot 3 → issue `ABC 1234` to Motorcycle slot 1.
 3. Try slot 3 again → "Slot 3 is already occupied." (direct index check).
 4. Release `T-0001` → the slot turns white (linear search, then clear the index).
-5. Restart the server → the remaining car is still parked (arrays rebuilt from SQLite).
+5. Restart the server → the remaining vehicle (`ABC 1234`, the motorcycle) is still parked (arrays rebuilt from SQLite).
 6. One line on the data structure: *each floor section is a fixed-size array; the index is the slot number minus one.*
 
 ## Stretch goals (only if time is left)

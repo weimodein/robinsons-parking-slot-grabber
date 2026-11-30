@@ -61,7 +61,7 @@ A staff member can check availability, issue a ticket, watch the slot turn grey,
 
 ## Checkpoint
 
-Log in as `demo` / `demo123`. Then: Availability → issue Car 1st Floor slot 3 → the tile turns grey with the blue ring and the ticket card shows T-000N → release it → the tile turns white.
+Log in as a staff account created from the admin page (for example `juan`). Then: Availability → issue Car 1st Floor slot 3 → the tile turns grey with the blue ring and the ticket card shows T-000N → release it → the tile turns white.
 
 ## Done when
 
