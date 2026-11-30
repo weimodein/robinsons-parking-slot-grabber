@@ -31,12 +31,12 @@ export default function Header({ user, tabs = false }) {
         )}
       </svg>
 
-      <div className="relative flex min-h-24 flex-wrap items-center justify-between gap-x-6 gap-y-3 px-8 py-4">
+      <div className="relative flex min-h-20 flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 py-3">
         <div className="flex items-center gap-5">
-          <ParkingIcon className="size-12" />
-          <div className="h-12 w-px bg-white/30" />
+          <ParkingIcon className="size-10" />
+          <div className="h-10 w-px bg-white/30" />
           <div>
-            <h1 className="text-2xl font-bold leading-tight tracking-tight">Robinsons Parking Slot Grabber System</h1>
+            <h1 className="text-xl font-bold leading-tight tracking-tight">Robinsons Parking Slot Grabber System</h1>
             <p className="text-sm text-white/90">Smart Parking Slot Assignment</p>
           </div>
         </div>

@@ -15,7 +15,7 @@ export default function OutPanel({ onRelease, className = '' }) {
   return (
     <Card className={className}>
       <CardTitle title="Vehicle Exit" subtitle="Release a parking slot by ticket number." icon={<ExitIcon className="size-6" />} />
-      <form noValidate className="flex flex-col gap-2" onSubmit={submit}>
+      <form noValidate className="flex flex-1 flex-col justify-center gap-2" onSubmit={submit}>
         <Field label="Ticket No.">
           <div className="flex gap-3">
             <input

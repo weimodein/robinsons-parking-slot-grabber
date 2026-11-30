@@ -5,16 +5,16 @@ import { SECTIONS, ordinal, slotCode } from '../format.js';
 const MAX_SLOT = { MOTORCYCLE: 4, ELECTRIC: 4, CAR: 6 };
 
 // "Vehicle Entry" card. The server checks every field, so the form is only a set of inputs.
-// Props: { form, setForm, onAvailability, onIssue }
-export default function InPanel({ form, setForm, onAvailability, onIssue }) {
+// Props: { form, setForm, onAvailability, onIssue, className }
+export default function InPanel({ form, setForm, onAvailability, onIssue, className = '' }) {
   const set = (key) => (e) => setForm({ ...form, [key]: e.target.value });
 
   return (
-    <Card>
+    <Card className={className}>
       <CardTitle title="Vehicle Entry" subtitle="Enter vehicle details and choose a slot." icon={<CarIcon className="size-6" />} />
       <form
         noValidate
-        className="flex flex-col gap-4"
+        className="flex flex-1 flex-col justify-between gap-3"
         onSubmit={(e) => {
           e.preventDefault();
           onIssue();
@@ -57,7 +57,7 @@ export default function InPanel({ form, setForm, onAvailability, onIssue }) {
             onChange={set('slot')}
           />
         </Field>
-        <div className="grid grid-cols-2 gap-4 pt-1">
+        <div className="grid grid-cols-[5fr_6fr] gap-4 pt-1">
           <Button type="submit"><TicketIcon className="size-5" />Issue Ticket</Button>
           <Button type="button" variant="secondary" onClick={onAvailability}><SearchIcon className="size-5" />Check Availability</Button>
         </div>

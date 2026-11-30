@@ -1,15 +1,15 @@
 // Shared UI pieces for the Teal Cards design. Class lists come from SPEC.md → Design direction.
 
 export function Card({ className = '', children }) {
-  return <section className={`flex flex-col gap-5 rounded-2xl border border-line bg-surface p-6 shadow-sm ${className}`}>{children}</section>;
+  return <section className={`flex flex-col gap-4 rounded-2xl border border-line bg-surface p-5 shadow-sm ${className}`}>{children}</section>;
 }
 
 // Heading row: optional icon badge, title, optional subtitle, and a right-hand slot (children, or a small meta string).
 export function CardTitle({ title, subtitle, icon, meta, children }) {
   return (
-    <div className="flex min-h-11 items-center justify-between gap-4">
+    <div className="flex min-h-10 items-center justify-between gap-4">
       <div className="flex items-center gap-3.5">
-        {icon && <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-tint text-accent">{icon}</div>}
+        {icon && <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-tint text-accent">{icon}</div>}
         <div>
           <h2 className="text-xl font-bold leading-tight tracking-tight">{title}</h2>
           {subtitle && <p className="text-sm text-ink-3">{subtitle}</p>}
@@ -42,7 +42,7 @@ export function Field({ label, hint, children }) {
 }
 
 export const inputClass =
-  'h-12 w-full rounded-lg border border-line-strong bg-surface px-4 text-[15px] font-normal text-ink placeholder:text-ink-3 focus:outline-2 focus:outline-accent';
+  'h-[clamp(2.75rem,calc(4.3vh_+_0.6rem),3.5rem)] w-full rounded-lg border border-line-strong bg-surface px-4 text-[15px] font-normal text-ink placeholder:text-ink-3 focus:outline-2 focus:outline-accent';
 
 const buttonVariants = {
   primary: 'bg-accent text-white hover:bg-accent-hover',
@@ -52,7 +52,7 @@ const buttonVariants = {
 export function Button({ variant = 'primary', className = '', children, ...props }) {
   return (
     <button
-      className={`inline-flex h-12 items-center justify-center gap-2 rounded-lg px-4 text-[15px] font-semibold disabled:opacity-50 ${buttonVariants[variant]} ${className}`}
+      className={`inline-flex h-[clamp(2.75rem,calc(4.3vh_+_0.6rem),3.5rem)] items-center justify-center gap-2 whitespace-nowrap rounded-lg px-4 text-[15px] font-semibold disabled:opacity-50 ${buttonVariants[variant]} ${className}`}
       {...props}
     >
       {children}
@@ -60,10 +60,11 @@ export function Button({ variant = 'primary', className = '', children, ...props
   );
 }
 
-export function StatusBar({ message, kind = 'success' }) {
-  if (!message) return null;
+// reserve: keep the row's height when empty, so the page does not jump when a message appears.
+export function StatusBar({ message, kind = 'success', reserve = false }) {
+  if (!message) return reserve ? <div className="col-span-12 h-10" /> : null;
   return (
-    <div role="status" aria-live="polite" className="col-span-12 flex h-12 items-center gap-2.5 rounded-xl border border-line bg-surface px-5 text-sm shadow-sm">
+    <div role="status" aria-live="polite" className="col-span-12 flex h-10 items-center gap-2.5 rounded-xl border border-line bg-surface px-5 text-sm shadow-sm">
       <span className={`size-2 rounded-full ${kind === 'error' ? 'bg-danger-dot' : 'bg-success-dot'}`} />
       <span className={kind === 'error' ? 'text-danger' : 'text-ink'}>{message}</span>
     </div>

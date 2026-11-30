@@ -92,25 +92,22 @@ export default function StaffDashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-bg font-sans text-ink">
+    <div className="flex h-screen flex-col bg-bg font-sans text-ink">
       <Header user={user} />
-      <main className="grid grid-cols-12 gap-6 px-8 py-6">
-        <div className="col-span-12 flex flex-col gap-6 lg:col-span-4">
-          <InPanel form={form} setForm={setForm} onAvailability={checkAvailability} onIssue={issue} />
-          <OutPanel className="flex-1" onRelease={release} />
-        </div>
-        <div className="col-span-12 flex flex-col gap-6 lg:col-span-8">
-          <FloorMap
-            map={map}
-            floor={floor}
-            setFloor={setFloor}
-            justIssued={justIssued}
-            highlight={highlight}
-            onPick={pick}
-          />
-          <TicketCard className="flex-1" ticket={ticket} />
-        </div>
-        <StatusBar message={status.message} kind={status.kind} />
+      <main className="grid min-h-0 flex-1 grid-cols-12 gap-4 overflow-y-auto px-6 py-4 lg:grid-rows-[1fr_auto_auto]">
+        <InPanel className="lg:col-span-4" form={form} setForm={setForm} onAvailability={checkAvailability} onIssue={issue} />
+        <FloorMap
+          className="lg:col-span-8"
+          map={map}
+          floor={floor}
+          setFloor={setFloor}
+          justIssued={justIssued}
+          highlight={highlight}
+          onPick={pick}
+        />
+        <OutPanel className="lg:col-span-4" onRelease={release} />
+        <TicketCard className="lg:col-span-8" ticket={ticket} />
+        <StatusBar reserve message={status.message} kind={status.kind} />
       </main>
     </div>
   );

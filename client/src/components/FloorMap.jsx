@@ -33,10 +33,10 @@ export default function FloorMap({ map, floor, setFloor, justIssued, highlight, 
         )}
       </CardTitle>
 
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-tint px-4 py-2">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-tint px-4 py-1.5">
         <div className="flex items-center gap-3 text-accent">
           <BuildingIcon className="size-6" />
-          <span className="text-xl font-bold text-ink">{ordinal(floor)} Floor</span>
+          <span className="text-lg font-bold text-ink">{ordinal(floor)} Floor</span>
         </div>
         <div className="flex gap-1 rounded-lg bg-surface p-1">
           {[1, 2, 3].map((f) => (
@@ -54,16 +54,16 @@ export default function FloorMap({ map, floor, setFloor, justIssued, highlight, 
       </div>
 
       {floorData && (
-        <div className="flex flex-col">
+        <div className="flex flex-1 flex-col">
           {SECTIONS.map((s) => {
             const slots = floorData[s.type];
             const freeCount = slots.filter((v) => v === null).length;
             const TypeIcon = TYPE_ICON[s.type];
             return (
-              <div key={s.type} className="grid grid-cols-1 items-center gap-3 border-t border-divider py-4 first:border-t-0 first:pt-2 md:grid-cols-[200px_1fr] md:gap-6">
+              <div key={s.type} className="grid flex-1 grid-cols-1 items-center gap-3 border-t border-divider py-2.5 first:border-t-0 first:pt-1 md:grid-cols-[200px_1fr] md:gap-6">
                 <div className="flex items-center gap-3.5">
-                  <div className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-tint text-accent">
-                    <TypeIcon className="size-6" />
+                  <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-tint text-accent">
+                    <TypeIcon className="size-5" />
                   </div>
                   <div>
                     <p className="text-lg font-bold leading-tight">{s.label}</p>
@@ -82,7 +82,7 @@ export default function FloorMap({ map, floor, setFloor, justIssued, highlight, 
                         <div
                           key={slot}
                           title={`${vehicle.plateNo} (${vehicle.ticketNo})`}
-                          className={`flex h-16 flex-col items-center justify-center gap-0.5 rounded-lg border border-line-strong bg-occupied px-1 ${isNew ? 'ring-2 ring-inset ring-accent' : ''}`}
+                          className={`flex h-[clamp(3.5rem,calc(16vh_-_4.5rem),6.5rem)] flex-col items-center justify-center gap-0.5 rounded-lg border border-line-strong bg-occupied px-1 ${isNew ? 'ring-2 ring-inset ring-accent' : ''}`}
                         >
                           <span className="flex items-center gap-1.5 text-[15px] font-bold text-ink-2">
                             <TypeIcon className="size-4" />
@@ -94,7 +94,7 @@ export default function FloorMap({ map, floor, setFloor, justIssued, highlight, 
                     }
 
                     const lit = highlight && highlight.floor === floor && highlight.type === s.type && highlight.slots.includes(slot);
-                    const tileClass = `flex h-16 flex-col items-center justify-center gap-0.5 rounded-lg border border-tint-line px-1 ${lit ? 'bg-tint ring-2 ring-inset ring-accent' : 'bg-surface'}`;
+                    const tileClass = `flex h-[clamp(3.5rem,calc(16vh_-_4.5rem),6.5rem)] flex-col items-center justify-center gap-0.5 rounded-lg border border-tint-line px-1 ${lit ? 'bg-tint ring-2 ring-inset ring-accent' : 'bg-surface'}`;
                     const inner = (
                       <>
                         <span className="flex items-center gap-1.5 text-[15px] font-bold text-accent">
