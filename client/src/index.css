@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Compact mode: short windows (laptops) shrink spacing so the dashboard still fits without scrolling. */
+@custom-variant short (@media (max-height: 800px));
+
 /* Design tokens: Teal Cards (see specs/SPEC.md → Design direction) */
 @theme {
   --font-sans: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;

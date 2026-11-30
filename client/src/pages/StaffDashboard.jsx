@@ -6,7 +6,7 @@ import InPanel from '../components/InPanel.jsx';
 import OutPanel from '../components/OutPanel.jsx';
 import FloorMap from '../components/FloorMap.jsx';
 import TicketCard from '../components/TicketCard.jsx';
-import { StatusBar } from '../components/ui.jsx';
+import { StatusPill } from '../components/ui.jsx';
 
 const EMPTY_FORM = { plateNo: '', model: '', type: '', floor: '', slot: '' };
 
@@ -92,12 +92,14 @@ export default function StaffDashboard() {
   }
 
   return (
-    <div className="flex h-screen flex-col bg-bg font-sans text-ink">
-      <Header user={user} />
-      <main className="grid min-h-0 flex-1 grid-cols-12 gap-4 overflow-y-auto px-6 py-4 lg:grid-rows-[1fr_auto_auto]">
-        <InPanel className="lg:col-span-4" form={form} setForm={setForm} onAvailability={checkAvailability} onIssue={issue} />
+    <div className="flex min-h-screen flex-col bg-bg lg:h-screen font-sans text-ink">
+      <Header user={user}>
+        <StatusPill message={status.message} kind={status.kind} />
+      </Header>
+      <main className="grid min-h-0 flex-1 grid-cols-12 gap-4 lg:overflow-y-auto px-6 py-4 short:gap-2.5 short:px-4 short:py-2.5 lg:grid-rows-[1fr_auto]">
+        <InPanel className="col-span-12 lg:col-span-4" form={form} setForm={setForm} onAvailability={checkAvailability} onIssue={issue} />
         <FloorMap
-          className="lg:col-span-8"
+          className="col-span-12 lg:col-span-8"
           map={map}
           floor={floor}
           setFloor={setFloor}
@@ -105,9 +107,8 @@ export default function StaffDashboard() {
           highlight={highlight}
           onPick={pick}
         />
-        <OutPanel className="lg:col-span-4" onRelease={release} />
-        <TicketCard className="lg:col-span-8" ticket={ticket} />
-        <StatusBar reserve message={status.message} kind={status.kind} />
+        <OutPanel className="col-span-12 lg:col-span-4" onRelease={release} />
+        <TicketCard className="col-span-12 lg:col-span-8" ticket={ticket} />
       </main>
     </div>
   );

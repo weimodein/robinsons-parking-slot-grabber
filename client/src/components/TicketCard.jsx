@@ -12,7 +12,7 @@ export default function TicketCard({ ticket, className = '' }) {
     return (
       <Card className={className}>
         {title}
-        <p className="flex flex-1 items-center rounded-xl border border-line px-5 py-6 text-sm text-ink-3">No ticket issued yet. Issue one from Vehicle Entry.</p>
+        <p className="flex flex-1 items-center rounded-xl border border-line px-5 py-6 text-sm text-ink-3 short:py-3">No ticket issued yet. Issue one from Vehicle Entry.</p>
       </Card>
     );
   }
@@ -25,8 +25,8 @@ export default function TicketCard({ ticket, className = '' }) {
           Issued {new Date(ticket.timeIn).toLocaleTimeString()}
         </Pill>
       </CardTitle>
-      <div className="flex flex-wrap items-center gap-x-8 gap-y-4 rounded-xl border border-line p-3.5 flex-1">
-        <p className="rounded-lg bg-tint px-7 py-3 text-3xl font-extrabold tracking-tight text-accent">{ticket.ticketNo}</p>
+      <div className="flex flex-wrap items-center gap-x-8 gap-y-4 rounded-xl border border-line p-3.5 flex-1 short:p-2">
+        <p className="rounded-lg bg-tint px-7 py-3 text-3xl short:py-1.5 short:text-2xl font-extrabold tracking-tight text-accent">{ticket.ticketNo}</p>
         <dl className="grid flex-1 grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4">
           <div>
             <dt className={detailLabel}>Plate No.</dt>

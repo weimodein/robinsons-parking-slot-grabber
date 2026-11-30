@@ -14,7 +14,7 @@ export default function InPanel({ form, setForm, onAvailability, onIssue, classN
       <CardTitle title="Vehicle Entry" subtitle="Enter vehicle details and choose a slot." icon={<CarIcon className="size-6" />} />
       <form
         noValidate
-        className="flex flex-1 flex-col justify-between gap-3"
+        className="flex flex-1 flex-col justify-between gap-3 short:gap-2"
         onSubmit={(e) => {
           e.preventDefault();
           onIssue();
@@ -57,9 +57,9 @@ export default function InPanel({ form, setForm, onAvailability, onIssue, classN
             onChange={set('slot')}
           />
         </Field>
-        <div className="grid grid-cols-[5fr_6fr] gap-4 pt-1">
-          <Button type="submit"><TicketIcon className="size-5" />Issue Ticket</Button>
-          <Button type="button" variant="secondary" onClick={onAvailability}><SearchIcon className="size-5" />Check Availability</Button>
+        <div className="grid grid-cols-1 gap-3 pt-1 sm:grid-cols-[5fr_6fr] sm:gap-4">
+          <Button type="submit" className="px-2 text-sm xl:px-4 xl:text-[15px]"><TicketIcon className="size-5" />Issue Ticket</Button>
+          <Button type="button" variant="secondary" className="px-2 text-sm xl:px-4 xl:text-[15px]" onClick={onAvailability}><SearchIcon className="hidden size-5 xl:block" /><span className="xl:hidden">Availability</span><span className="hidden xl:inline">Check Availability</span></Button>
         </div>
       </form>
     </Card>

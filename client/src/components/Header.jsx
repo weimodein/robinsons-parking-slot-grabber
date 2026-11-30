@@ -1,9 +1,10 @@
 import { NavLink, useNavigate } from 'react-router-dom';
 import { ParkingIcon } from './icons.jsx';
 
-// Shared header banner. Props: { user: { fullName, role }, tabs?: boolean }
+// Shared header banner. Props: { user: { fullName, role }, tabs?: boolean, children? }
+// children = optional content in the middle of the banner (the dashboard puts its status message there).
 // tabs = the admin "Staff accounts | Floor map" links.
-export default function Header({ user, tabs = false }) {
+export default function Header({ user, tabs = false, children }) {
   const navigate = useNavigate();
 
   function logout() {
@@ -31,7 +32,7 @@ export default function Header({ user, tabs = false }) {
         )}
       </svg>
 
-      <div className="relative flex min-h-20 flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 py-3">
+      <div className="relative flex min-h-20 flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 py-3 short:min-h-[4.5rem] short:py-2">
         <div className="flex items-center gap-5">
           <ParkingIcon className="size-10" />
           <div className="h-10 w-px bg-white/30" />
@@ -40,6 +41,8 @@ export default function Header({ user, tabs = false }) {
             <p className="text-sm text-white/90">Smart Parking Slot Assignment</p>
           </div>
         </div>
+
+        <div className="order-last flex min-w-0 basis-full justify-center lg:order-none lg:flex-1 lg:basis-0">{children}</div>
 
         <div className="flex items-center gap-4">
           {tabs && (

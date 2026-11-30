@@ -19,7 +19,7 @@ export default function OutPanel({ onRelease, className = '' }) {
         <Field label="Ticket No.">
           <div className="flex gap-3">
             <input
-              className={inputClass}
+              className={`${inputClass} min-w-0`}
               autoComplete="off"
               placeholder="e.g., T-0012"
               value={ticketNo}

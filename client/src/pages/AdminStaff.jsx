@@ -133,7 +133,7 @@ export default function AdminStaff() {
         <div className="col-span-12 flex flex-col gap-6 lg:col-span-4">
           {editing ? (
             <Card className="flex-1">
-              <CardTitle title={`Edit ${editing.staff.username}`} />
+              <CardTitle title={`Edit ${editing.staff.username}`} subtitle="Change the name or password." icon={<UsersIcon className="size-6" />} />
               {/* key remounts the form so autoFocus lands on the right field for Edit vs Reset password */}
               <form key={`${editing.staff.id}-${editing.focus}`} noValidate className="flex flex-col gap-4" onSubmit={save}>
                 <Field label="Full Name">
@@ -162,7 +162,7 @@ export default function AdminStaff() {
             </Card>
           ) : (
             <Card className="flex-1">
-              <CardTitle title="Add staff" />
+              <CardTitle title="Add staff" subtitle="Create a new staff login." icon={<UsersIcon className="size-6" />} />
               <form noValidate className="flex flex-col gap-4" onSubmit={addStaff}>
                 <Field label="Username">
                   <input className={inputClass} autoComplete="off" value={add.username} onChange={(e) => setAdd({ ...add, username: e.target.value })} />
