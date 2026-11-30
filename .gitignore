@@ -4,3 +4,4 @@ dist/
 server/parking.db
 server/parking.db-*
 .DS_Store
+.playwright-mcp
