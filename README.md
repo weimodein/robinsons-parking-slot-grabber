@@ -14,9 +14,9 @@ cd server && npm install && npm run dev      # API on http://localhost:3001
 cd client && npm install && npm run dev      # UI on http://localhost:5173 (proxies /api → 3001)
 ```
 
-Seeded login: admin `admin` / `admin123`. Create staff accounts (for example `juan`) from the admin page.
+Admin login: set `ADMIN_USERNAME` and `ADMIN_PASSWORD` in `server/.env` (defaults `admin` / `admin123`). Create staff accounts (for example `juan`) from the admin page.
 
-Optional settings: copy `server/.env.example` to `server/.env` to set `PORT` and `JWT_SECRET`. The npm scripts load it automatically (Node 22.9+); without it the dev defaults are used. Set your own `JWT_SECRET` before deploying anywhere real.
+Optional settings: copy `server/.env.example` to `server/.env` to set `PORT`, `JWT_SECRET`, and the admin login. The admin login is only read when the admin account is first created, so after changing it delete `server/parking.db*` (this erases all data) and restart. The npm scripts load it automatically (Node 22.9+); without it the dev defaults are used. Set your own `JWT_SECRET` before deploying anywhere real.
 
 ## How to use this template
 

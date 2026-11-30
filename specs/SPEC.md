@@ -40,7 +40,7 @@ Staff run the parking dashboard. The admin manages staff accounts and does not i
 | Edit name, reset password, activate or deactivate | No | Yes |
 | Delete staff account | No | Yes |
 
-- A seeded admin account is created on first run: `admin` / `admin123`. Change it after the demo.
+- A seeded admin account is created on first run. Its login comes from `ADMIN_USERNAME` / `ADMIN_PASSWORD` in `server/.env` (defaults `admin` / `admin123`). Change it after the demo.
 - A deactivated staff member cannot log in. Deactivation also takes effect immediately for anyone already logged in, because the server checks `is_active` on every request.
 - The admin can manage only `STAFF` accounts, so it cannot deactivate or delete itself.
 - Every ticket records the staff member who issued it and who released it.
