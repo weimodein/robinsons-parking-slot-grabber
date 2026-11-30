@@ -14,12 +14,12 @@ The four parking routes expose the array engine over HTTP, with input conversion
 
 ## Tasks
 
-- [ ] `GET /api/parking/map`: `requireAuth`, Staff or Admin → `getMap()`
-- [ ] `GET /api/parking/availability?floor=1&type=CAR`: `requireAuth`, `requireRole('STAFF')` → `viewAvailability(Number(floor), type.toUpperCase())`
-- [ ] `POST /api/parking/issue`: Staff → `issueTicket({ ...converted }, req.user.id)` → **201**
-- [ ] `POST /api/parking/release`: Staff → `releaseSlot(normalizeTicketNo(ticketNo), req.user.id)`
-- [ ] Input conversion: trim every field; `Number()` on `floor` and `slot`; uppercase `type` and `plateNo`; blank Ticket No. → 400 `Enter a ticket number.`
-- [ ] Error handler, last: `res.status(err.status || 500).json({ error })`, with the 500 message `Could not save. Nothing was changed; please try again.`
+- [x] `GET /api/parking/map`: `requireAuth`, Staff or Admin → `getMap()`
+- [x] `GET /api/parking/availability?floor=1&type=CAR`: `requireAuth`, `requireRole('STAFF')` → `viewAvailability(Number(floor), type.toUpperCase())`
+- [x] `POST /api/parking/issue`: Staff → `issueTicket({ ...converted }, req.user.id)` → **201**
+- [x] `POST /api/parking/release`: Staff → `releaseSlot(normalizeTicketNo(ticketNo), req.user.id)`
+- [x] Input conversion: trim every field; `Number()` on `floor` and `slot`; uppercase `type` and `plateNo`; blank Ticket No. → 400 `Enter a ticket number.`
+- [x] Error handler, last: `res.status(err.status || 500).json({ error })`, with the 500 message `Could not save. Nothing was changed; please try again.`
 
 ## Reference
 
@@ -58,6 +58,6 @@ curl -s -X POST localhost:3001/api/parking/release -H "Authorization: Bearer $TO
 
 ## Done when
 
-- [ ] All four routes behave as in the validation table
-- [ ] No input ever produces a 500, except a real database failure
-- [ ] The admin token gets 403 on availability, issue, and release
+- [x] All four routes behave as in the validation table
+- [x] No input ever produces a 500, except a real database failure
+- [x] The admin token gets 403 on availability, issue, and release
