@@ -16,15 +16,15 @@ The fixed-size arrays and the three algorithms work on their own, from a plain `
 
 ## Tasks
 
-- [ ] Helpers: `err(message, status)`, `ordinal(n)` (`1st` / `2nd` / `3rd`), `spaceLabel(r)` (`'1st Floor > CAR > Slot 3'`), `normalizeTicketNo(v)` (`'7'`, `'T-7'`, `'t-0007'` → `'T-0007'`)
-- [ ] `getSection(floor, type)` and `viewAvailability(floor, type)`
-- [ ] `findByPlate(plateNo)`: linear search over all 42 slots, returns the record or `null`
-- [ ] `issueTicket(input, staffId)`: validate → section full? → slot occupied? → plate already parked? → `insertTicket` → write to the array
-- [ ] `releaseSlot(ticketNo, staffId)`: linear search → `closeTicket` → clear the index
-- [ ] `loadFromDb()`: place every `getActiveTickets()` record at `lot[floor - 1][type][slot - 1]`
-- [ ] `getMap()`: `lot.map((f, i) => ({ floor: i + 1, ...f }))`
-- [ ] Export all of the above
-- [ ] Fill in `test.js` and run it
+- [x] Helpers: `err(message, status)`, `ordinal(n)` (`1st` / `2nd` / `3rd`), `spaceLabel(r)` (`'1st Floor > CAR > Slot 3'`), `normalizeTicketNo(v)` (`'7'`, `'T-7'`, `'t-0007'` → `'T-0007'`)
+- [x] `getSection(floor, type)` and `viewAvailability(floor, type)`
+- [x] `findByPlate(plateNo)`: linear search over all 42 slots, returns the record or `null`
+- [x] `issueTicket(input, staffId)`: validate → section full? → slot occupied? → plate already parked? → `insertTicket` → write to the array
+- [x] `releaseSlot(ticketNo, staffId)`: linear search → `closeTicket` → clear the index
+- [x] `loadFromDb()`: place every `getActiveTickets()` record at `lot[floor - 1][type][slot - 1]`
+- [x] `getMap()`: `lot.map((f, i) => ({ floor: i + 1, ...f }))`
+- [x] Export all of the above
+- [x] Fill in `test.js` and run it
 
 ## Reference
 
@@ -110,5 +110,5 @@ Every line starts with `ok`:
 
 ## Done when
 
-- [ ] `test.js` prints `ok` for every case
-- [ ] After a restart, an ACTIVE ticket is back in its slot (`loadFromDb`)
+- [x] `test.js` prints `ok` for every case
+- [x] After a restart, an ACTIVE ticket is back in its slot (`loadFromDb`)

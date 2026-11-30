@@ -13,7 +13,7 @@ app.use(express.json());
 app.get('/api/health', (req, res) => res.json({ ok: true }));
 
 require('./db'); // M2 · creates the tables and seeds the admin on startup
-// TODO (M3): require('./parkingLot').loadFromDb() to rebuild the arrays from ACTIVE tickets
+require('./parkingLot').loadFromDb(); // M3 · rebuild the arrays from ACTIVE tickets
 
 // TODO (M4): POST /api/auth/login  → see specs/M4-authentication.md
 
