@@ -352,7 +352,7 @@ Load Inter in `client/index.html` with the Google Fonts `<link>` for weights 400
 | Page | `min-h-screen bg-bg font-sans text-ink` |
 | Header | `flex h-16 items-center justify-between border-b border-line bg-surface px-8` |
 | Main grid | `grid grid-cols-12 gap-6 px-8 py-6` |
-| Column | `col-span-12 flex flex-col gap-6` plus `lg:col-span-3` (dashboard sides), `lg:col-span-6` (map), `lg:col-span-8` / `lg:col-span-4` (admin table / Add staff), `lg:col-span-9` (admin map) |
+| Column | `col-span-12 flex flex-col gap-6` plus `lg:col-span-3` (dashboard sides), `lg:col-span-6` (map), `col-span-12` (admin Add staff card, then the staff table below it), `lg:col-span-9` (admin map) |
 | Card | `flex flex-col gap-4 rounded-xl border border-line bg-surface p-6`, plus `flex-1` on the last card in a column |
 | Card title row | `flex h-6 items-center justify-between`; title `text-[15px] font-semibold`; meta `text-xs text-ink-3` |
 | Field (label + input) | label `flex flex-col gap-1.5 text-xs font-medium text-ink-2`; input or select `h-10 rounded-lg border border-line-strong bg-surface px-3 text-sm text-ink focus:outline-2 focus:outline-accent` |
@@ -401,16 +401,18 @@ This page matches the mockup. Grid columns are given in brackets.
 **3. Admin: Staff Accounts (`/admin/staff`)**
 
 - The shared header, plus two text tabs after the brand: **Staff accounts** and **Floor map**. The active tab is in `--text` with a 2 px `--accent` underline; the other is in `--text-2`.
-- **Staff table card [1–8]:** title “Staff accounts”, meta “3 staff”. Columns: Username, Full Name, Status (pill), Created (local date), and Actions. Rows are 52 px tall with `--divider` lines between them. The actions are small text buttons (Edit, Reset password, Deactivate or Activate, Delete), with Delete in `--danger`. Only `STAFF` accounts are listed.
-- **Add staff card [9–12]:** Username, Full Name, and Password (at least 6 characters), then a full-width primary **Add staff** button.
-- **Edit and Reset password** open in the Add staff card's place, as “Edit juan” with Save and Cancel. No modal is needed.
-- **Status bar [1–12]:** the same component as the dashboard. When Delete only deactivates, because the staff member has tickets, it says so here.
+- **Add staff card [1–12]:** Username, Full Name, and Password (at least 6 characters) side by side in one row, with the primary **Add staff** button at the end of the row (stacked on narrow screens).
+- **Edit and Reset password** open in the Add staff card's place, as “Edit juan” with Full Name, New password, Cancel, and Save in one row. The row being edited is tinted in the table. No modal is needed.
+- **Staff table card [1–12], below the form:** title “Staff accounts”, meta “3 staff”. Columns: Username, Full Name, Status (pill), Created (local date), and Actions. Rows are 52 px tall with `--divider` lines between them. The actions are small right-aligned text buttons (Edit, Reset password, Deactivate or Activate, Delete), with Delete in `--danger`. With no staff, the table shows “No staff accounts yet. Add one above.” Only `STAFF` accounts are listed.
+- Both cards take their natural height; the page does not stretch them to the window.
+- **Status message:** shown in the header with `StatusPill`, like the dashboard. When Delete only deactivates, because the staff member has tickets, it says so there.
 
 **4. Admin: Floor Map (`/admin/map`)**
 
 - The same header and tabs as the Staff accounts page.
 - **Floor map card [1–9]:** the same `FloorMap` component with `readOnly`. Tiles are not buttons and there is no Just issued ring.
-- **Floor summary card [10–12]:** the same component as the dashboard.
+- The map rows keep their natural height (`fill={false}`); the summary card stretches to the map's height.
+- **Floor summary card [10–12]:** title = the selected floor; a tinted total block (big free count, “of 14 slots”, bar); then one row per section with its icon, “3 / 4 free”, and a bar; a “Live · refreshes every 5 seconds” note pinned to the bottom, level with the map legend.
 
 ## Validation rules and status messages
 

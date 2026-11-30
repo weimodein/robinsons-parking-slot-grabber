@@ -28,9 +28,10 @@ export default function AdminMap() {
   return (
     <div className="min-h-screen bg-bg font-sans text-ink">
       <Header user={user} tabs />
-      <main className="grid grid-cols-12 gap-6 px-8 py-6">
+      {/* Content-height page: the map sets the row height and the summary card stretches to match it. */}
+      <main className="grid grid-cols-12 content-start gap-6 px-6 py-6 short:gap-4 short:py-4">
         <div className="col-span-12 flex flex-col gap-6 lg:col-span-9">
-          <FloorMap className="flex-1" readOnly map={map} floor={floor} setFloor={setFloor} />
+          <FloorMap className="flex-1" readOnly fill={false} map={map} floor={floor} setFloor={setFloor} />
         </div>
         <div className="col-span-12 flex flex-col gap-6 lg:col-span-3">
           <FloorSummary className="flex-1" map={map} floor={floor} />

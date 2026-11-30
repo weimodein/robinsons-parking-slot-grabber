@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
 import { api, getUser } from '../api.js';
 import Header from '../components/Header.jsx';
-import { Card, CardTitle, Field, Button, StatusBar, inputClass } from '../components/ui.jsx';
+import { Card, CardTitle, Field, Button, StatusPill, inputClass } from '../components/ui.jsx';
 import { UsersIcon } from '../components/icons.jsx';
 
 const EMPTY_ADD = { username: '', fullName: '', password: '' };
-const actionClass = 'text-[13px] text-ink-2 hover:text-ink';
+const actionClass = 'h-8 rounded-md px-2.5 text-[13px] font-medium text-ink-2 hover:bg-tint hover:text-accent';
 
 // Admin: staff accounts. Spec: specs/M7-admin-pages.md
 export default function AdminStaff() {
@@ -85,57 +85,16 @@ export default function AdminStaff() {
 
   return (
     <div className="min-h-screen bg-bg font-sans text-ink">
-      <Header user={user} tabs />
-      <main className="grid grid-cols-12 gap-6 px-8 py-6">
-        <div className="col-span-12 flex flex-col gap-6 lg:col-span-8">
-          <Card className="flex-1">
-            <CardTitle title="Staff accounts" subtitle="Add, edit, or deactivate staff." icon={<UsersIcon className="size-6" />} meta={`${staff.length} staff`} />
-            <table className="w-full text-left text-sm">
-              <thead>
-                <tr className="text-xs text-ink-3">
-                  <th className="pb-2 font-medium">Username</th>
-                  <th className="pb-2 font-medium">Full Name</th>
-                  <th className="pb-2 font-medium">Status</th>
-                  <th className="pb-2 font-medium">Created</th>
-                  <th className="pb-2 font-medium">Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {staff.map((s) => (
-                  <tr key={s.id} className="h-[52px] border-t border-divider">
-                    <td className="font-medium">{s.username}</td>
-                    <td>{s.fullName}</td>
-                    <td>
-                      <span
-                        className={`rounded-full px-2 py-0.5 text-xs font-medium ${s.isActive ? 'bg-success-dot/10 text-success' : 'bg-divider text-ink-2'}`}
-                      >
-                        {s.isActive ? 'Active' : 'Inactive'}
-                      </span>
-                    </td>
-                    <td className="text-ink-2">{new Date(s.createdAt).toLocaleDateString()}</td>
-                    <td>
-                      <div className="flex flex-wrap gap-x-3 gap-y-1">
-                        <button type="button" className={actionClass} onClick={() => startEdit(s, 'fullName')}>Edit</button>
-                        <button type="button" className={actionClass} onClick={() => startEdit(s, 'password')}>Reset password</button>
-                        <button type="button" className={actionClass} onClick={() => setActive(s, !s.isActive)}>
-                          {s.isActive ? 'Deactivate' : 'Activate'}
-                        </button>
-                        <button type="button" className="text-[13px] text-danger" onClick={() => remove(s)}>Delete</button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </Card>
-        </div>
-
-        <div className="col-span-12 flex flex-col gap-6 lg:col-span-4">
+      <Header user={user} tabs>
+        <StatusPill message={status.message} kind={status.kind} />
+      </Header>
+      <main className="grid grid-cols-12 content-start gap-6 px-6 py-6 short:gap-4 short:py-4">
+        <div className="col-span-12 flex flex-col gap-6 short:gap-4">
           {editing ? (
-            <Card className="flex-1">
-              <CardTitle title={`Edit ${editing.staff.username}`} subtitle="Change the name or password." icon={<UsersIcon className="size-6" />} />
+            <Card>
+              <CardTitle title={`Edit ${editing.staff.username}`} subtitle="Change the name, or set a new password." icon={<UsersIcon className="size-6" />} />
               {/* key remounts the form so autoFocus lands on the right field for Edit vs Reset password */}
-              <form key={`${editing.staff.id}-${editing.focus}`} noValidate className="flex flex-col gap-4" onSubmit={save}>
+              <form key={`${editing.staff.id}-${editing.focus}`} noValidate className="grid items-end gap-4 md:grid-cols-2 xl:grid-cols-[1fr_1fr_auto]" onSubmit={save}>
                 <Field label="Full Name">
                   <input
                     className={inputClass}
@@ -144,7 +103,7 @@ export default function AdminStaff() {
                     onChange={(e) => setEdit({ ...edit, fullName: e.target.value })}
                   />
                 </Field>
-                <Field label="New password (leave blank to keep)">
+                <Field label="New password" hint="Leave blank to keep">
                   <input
                     className={inputClass}
                     type="password"
@@ -154,23 +113,23 @@ export default function AdminStaff() {
                     onChange={(e) => setEdit({ ...edit, password: e.target.value })}
                   />
                 </Field>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-2 gap-3 md:col-span-2 xl:col-span-1 xl:w-80">
                   <Button type="button" variant="secondary" onClick={() => setEditing(null)}>Cancel</Button>
                   <Button type="submit">Save</Button>
                 </div>
               </form>
             </Card>
           ) : (
-            <Card className="flex-1">
-              <CardTitle title="Add staff" subtitle="Create a new staff login." icon={<UsersIcon className="size-6" />} />
-              <form noValidate className="flex flex-col gap-4" onSubmit={addStaff}>
+            <Card>
+              <CardTitle title="Add staff" subtitle="Create a login for a new staff member." icon={<UsersIcon className="size-6" />} />
+              <form noValidate className="grid items-end gap-4 md:grid-cols-3 xl:grid-cols-[1fr_1fr_1fr_auto]" onSubmit={addStaff}>
                 <Field label="Username">
                   <input className={inputClass} autoComplete="off" value={add.username} onChange={(e) => setAdd({ ...add, username: e.target.value })} />
                 </Field>
                 <Field label="Full Name">
                   <input className={inputClass} autoComplete="off" value={add.fullName} onChange={(e) => setAdd({ ...add, fullName: e.target.value })} />
                 </Field>
-                <Field label="Password (at least 6 characters)">
+                <Field label="Password" hint="At least 6 characters">
                   <input
                     className={inputClass}
                     type="password"
@@ -179,13 +138,61 @@ export default function AdminStaff() {
                     onChange={(e) => setAdd({ ...add, password: e.target.value })}
                   />
                 </Field>
-                <Button type="submit" className="w-full">Add staff</Button>
+                <Button type="submit" className="w-full md:col-span-3 xl:col-span-1 xl:w-44">Add staff</Button>
               </form>
             </Card>
           )}
-        </div>
 
-        <StatusBar message={status.message} kind={status.kind} />
+          <Card>
+            <CardTitle title="Staff accounts" subtitle="Edit, reset, deactivate, or delete staff." icon={<UsersIcon className="size-6" />} meta={`${staff.length} staff`} />
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[720px] text-left text-sm">
+                <thead>
+                  <tr className="border-b border-line text-xs uppercase tracking-wide text-ink-3">
+                    <th className="w-[18%] pb-3 font-semibold">Username</th>
+                    <th className="w-[26%] pb-3 font-semibold">Full Name</th>
+                    <th className="w-[12%] pb-3 font-semibold">Status</th>
+                    <th className="w-[14%] pb-3 font-semibold">Created</th>
+                    <th className="pb-3 text-right font-semibold">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {staff.length === 0 && (
+                    <tr>
+                      <td colSpan={5} className="py-10 text-center text-ink-3">No staff accounts yet. Add one above.</td>
+                    </tr>
+                  )}
+                  {staff.map((s) => (
+                    <tr key={s.id} className={`h-[52px] border-t border-divider first:border-t-0 ${editing?.staff.id === s.id ? 'bg-tint' : 'hover:bg-bg'}`}>
+                      <td className="font-semibold">{s.username}</td>
+                      <td>{s.fullName}</td>
+                      <td>
+                        <span
+                          className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${s.isActive ? 'bg-success-dot/10 text-success' : 'bg-divider text-ink-2'}`}
+                        >
+                          {s.isActive ? 'Active' : 'Inactive'}
+                        </span>
+                      </td>
+                      <td className="text-ink-2">{new Date(s.createdAt).toLocaleDateString()}</td>
+                      <td>
+                        <div className="flex flex-wrap justify-end gap-1">
+                          <button type="button" className={actionClass} onClick={() => startEdit(s, 'fullName')}>Edit</button>
+                          <button type="button" className={actionClass} onClick={() => startEdit(s, 'password')}>Reset password</button>
+                          <button type="button" className={actionClass} onClick={() => setActive(s, !s.isActive)}>
+                            {s.isActive ? 'Deactivate' : 'Activate'}
+                          </button>
+                          <button type="button" className="h-8 rounded-md px-2.5 text-[13px] font-medium text-danger hover:bg-danger-dot/10" onClick={() => remove(s)}>
+                            Delete
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Card>
+        </div>
       </main>
     </div>
   );

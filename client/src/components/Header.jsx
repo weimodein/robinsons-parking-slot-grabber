@@ -31,7 +31,7 @@ export default function Header({ user, tabs = false, children }) {
           </div>
         </div>
 
-        <div className="order-last flex min-w-0 basis-full justify-center lg:order-none lg:flex-1 lg:basis-0">{children}</div>
+        <div className={`order-last flex min-w-0 basis-full justify-center ${tabs ? 'xl:order-none xl:flex-1 xl:basis-0' : 'lg:order-none lg:flex-1 lg:basis-0'}`}>{children}</div>
 
         <div className="flex items-center gap-4">
           {tabs && (

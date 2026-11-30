@@ -5,12 +5,13 @@ import { SECTIONS, ordinal, slotCode } from '../format.js';
 const TYPE_ICON = { MOTORCYCLE: BikeIcon, ELECTRIC: BoltIcon, CAR: CarIcon };
 
 // Floor overview: floor tabs, one row per vehicle type, slot tiles, legend.
-// Props: { map, floor, setFloor, justIssued, highlight, onPick, readOnly = false, className }
+// Props: { map, floor, setFloor, justIssued, highlight, onPick, readOnly = false, fill = true, className }
 //   map        [{ floor, MOTORCYCLE: [...], ELECTRIC: [...], CAR: [...] }]; a slot is null or a vehicle record
 //   justIssued ticket number of the last ticket this staff member issued (gets the accent ring)
 //   highlight  { floor, type, slots: [2, 4, 6] } from Check Availability, or null
 //   onPick     (type, floor, slot) called when a free tile is clicked
-export default function FloorMap({ map, floor, setFloor, justIssued, highlight, onPick, readOnly = false, className = '' }) {
+//   fill       true = the three rows stretch to fill the card (dashboard); false = rows keep their natural height (admin map)
+export default function FloorMap({ map, floor, setFloor, justIssued, highlight, onPick, readOnly = false, fill = true, className = '' }) {
   const floorData = map?.[floor - 1];
 
   let free = 0;
@@ -54,13 +55,13 @@ export default function FloorMap({ map, floor, setFloor, justIssued, highlight, 
       </div>
 
       {floorData && (
-        <div className="flex flex-1 flex-col">
+        <div className={fill ? 'flex flex-1 flex-col' : 'flex flex-col'}>
           {SECTIONS.map((s) => {
             const slots = floorData[s.type];
             const freeCount = slots.filter((v) => v === null).length;
             const TypeIcon = TYPE_ICON[s.type];
             return (
-              <div key={s.type} className="grid flex-1 grid-cols-1 items-center gap-3 border-t border-divider py-2.5 first:border-t-0 first:pt-1 short:py-1.5 md:grid-cols-[200px_1fr] md:gap-6">
+              <div key={s.type} className={`grid grid-cols-1 items-center gap-3 border-t border-divider first:border-t-0 first:pt-1 md:grid-cols-[200px_1fr] md:gap-6 ${fill ? 'flex-1 py-2.5 short:py-1.5' : 'py-5 short:py-3'}`}>
                 <div className="flex items-center gap-3.5">
                   <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-tint text-accent short:size-8">
                     <TypeIcon className="size-5" />
