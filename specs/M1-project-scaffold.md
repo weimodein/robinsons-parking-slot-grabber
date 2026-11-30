@@ -23,10 +23,10 @@ Both apps run. The client talks to the server through the Vite proxy, and Tailwi
 
 ## Tasks
 
-- [ ] Check `node -v` is **22 or newer** (`better-sqlite3` 13 needs it)
-- [ ] `cd server && npm install && npm run dev` → `API on http://localhost:3001`
-- [ ] `cd client && npm install && npm run dev` → open http://localhost:5173
-- [ ] `/login` shows the card with the blue **Tailwind is working** badge in Inter
+- [x] Check `node -v` is **22 or newer** (`better-sqlite3` 13 needs it)
+- [x] `cd server && npm install && npm run dev` → `API on http://localhost:3001`
+- [x] `cd client && npm install && npm run dev` → open http://localhost:5173
+- [x] `/login` shows the card with the blue **Tailwind is working** badge in Inter
 - [ ] Optional: `cp server/.env.example server/.env` (the dev defaults also work without it)
 
 ## Reference
@@ -50,6 +50,6 @@ await (await fetch('/api/health')).json()   // → { ok: true }
 
 ## Done when
 
-- [ ] Both dev servers run without errors
-- [ ] `/api/health` answers through the proxy
-- [ ] The badge is blue (`bg-accent` = `#2563EB`)
+- [x] Both dev servers run without errors
+- [x] `/api/health` answers through the proxy
+- [x] The badge is blue (`bg-accent` = `#2563EB`)
