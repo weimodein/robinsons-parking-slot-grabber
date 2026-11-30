@@ -18,13 +18,13 @@ Admin and staff log in, get a JWT, and land on their own page. Every protected r
 
 ## Tasks
 
-- [ ] `login(username, password)`: wrong user or password → 401 `Invalid username or password.`; `is_active = 0` → 403 `This account is deactivated.`; else `jwt.sign({ id, role }, JWT_SECRET, { expiresIn: '8h' })`
-- [ ] `requireAuth`: read `Authorization: Bearer <token>`; missing, invalid, or expired → 401 `Session expired. Please log in again.`; load the user with `findUserById`; missing or inactive → 403 `This account is deactivated.`; set `req.user`
-- [ ] `requireRole(role)`: wrong role → 403 `You do not have access to this page.`
-- [ ] `POST /api/auth/login` returns `{ token, user: { id, fullName, role } }`
-- [ ] `api.js`: add the Bearer token; on 401, or on 403 "deactivated", clear `localStorage` and go to `/login`
-- [ ] `Login.jsx`: controlled inputs, submit on Enter, store `token` and `user` in `localStorage`, redirect STAFF → `/dashboard` and ADMIN → `/admin/staff`, show the error line in `text-[13px] text-danger`
-- [ ] `App.jsx` guard: logged out → `/login`; STAFF on an admin page → `/dashboard`; ADMIN on `/dashboard` → `/admin/staff`
+- [x] `login(username, password)`: wrong user or password → 401 `Invalid username or password.`; `is_active = 0` → 403 `This account is deactivated.`; else `jwt.sign({ id, role }, JWT_SECRET, { expiresIn: '8h' })`
+- [x] `requireAuth`: read `Authorization: Bearer <token>`; missing, invalid, or expired → 401 `Session expired. Please log in again.`; load the user with `findUserById`; missing or inactive → 403 `This account is deactivated.`; set `req.user`
+- [x] `requireRole(role)`: wrong role → 403 `You do not have access to this page.`
+- [x] `POST /api/auth/login` returns `{ token, user: { id, fullName, role } }`
+- [x] `api.js`: add the Bearer token; on 401, or on 403 "deactivated", clear `localStorage` and go to `/login`
+- [x] `Login.jsx`: controlled inputs, submit on Enter, store `token` and `user` in `localStorage`, redirect STAFF → `/dashboard` and ADMIN → `/admin/staff`, show the error line in `text-[13px] text-danger`
+- [x] `App.jsx` guard: logged out → `/login`; STAFF on an admin page → `/dashboard`; ADMIN on `/dashboard` → `/admin/staff`
 
 ## Reference
 
@@ -47,6 +47,6 @@ Admin and staff log in, get a JWT, and land on their own page. Every protected r
 
 ## Done when
 
-- [ ] Login works for `admin` (→ `/admin/staff`) and `demo` (→ `/dashboard`)
-- [ ] The token is sent on every API call
-- [ ] The guard redirects every role correctly
+- [x] Login works for `admin` (→ `/admin/staff`) and `demo` (→ `/dashboard`)
+- [x] The token is sent on every API call
+- [x] The guard redirects every role correctly
